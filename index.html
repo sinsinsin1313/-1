@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张馨尹 | 内容运营与文案策划作品集</title>
+    <style>
+        /* 现代新媒体“画报杂志”风核心配色与美学 */
+        :root {
+            --bg-magazine: #fcfbfa;      /* 优雅的高级燕麦色底色，充满呼吸感 */
+            --text-main: #1c1a18;        /* 杂志级深炭黑，高级质感 */
+            --text-secondary: #6b6560;   /* 柔和的暮灰色，用于正文与描述 */
+            --accent-gold: #9e8a75;      /* 摩卡金/大地色，用于强调和标签 */
+            --line-color: #e8e4df;       /* 细腻的画报分割线 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Noto Serif CJK SC', 'SimSun', serif;
+        }
+
+        body {
+            background-color: var(--bg-magazine);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        /* 极简画报导航 */
+        nav {
+            border-bottom: 1px solid var(--line-color);
+            position: sticky;
+            top: 0;
+            background: rgba(252, 251, 250, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+        nav ul {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            list-style: none;
+            padding: 20px;
+        }
+        nav .logo {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 18px;
+        }
+        nav .links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 30px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        nav .links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* 统一的版面容器：让封面与内页完美等宽 */
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px; 
+        }
+
+        /* 画报大标题样式 */
+        .section-title {
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .section-title span {
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* ==================== 目录部分高级重构与动态特效 ==================== */
+        .catalog-container {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 50px;
+            align-items: start;
+            padding: 20px 0 40px 0;
+        }
+        
+        /* 目录左侧导言区 */
+        .catalog-intro {
+            padding-right: 30px;
+            border-right: 1px dashed var(--line-color);
+        }
+
+        /* 目录右侧列表区 */
+        .catalog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 每一个目录长条项 */
+        .catalog-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 15px 10px;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 悬停时的轻微容器背景变化与浮动感 */
+        .catalog-item:hover {
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(158, 138, 117, 0.05);
+            transform: translateX(5px);
+        }
+
+        /* 目录文字与图标组合 */
+        .catalog-title-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        /* 目录数字动效 */
+        .catalog-num {
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-gold);
+            transition: transform 0.3s ease;
+        }
+        .catalog-item:hover .catalog-num {
+            transform: translateY(-2px) scale(1.1);
+        }
+
+        /* 目录小图标动画 */
+        .catalog-icon {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .catalog-item:hover .catalog-icon {
+            color: var(--accent-gold);
+            transform: rotate(8deg);
+        }
+
+        /* 目录文本 */
+        .catalog-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .catalog-main-text {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+        .catalog-item:hover .catalog-main-text {
+            color: var(--accent-gold);
+        }
+        .catalog-sub-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* 动态伸缩的连线 */
+        .catalog-dots {
+            flex-grow: 1;
+            border-bottom: 1px dashed var(--accent-gold);
+            margin: 0 20px;
+            opacity: 0.4;
+            transition: all 0.4s ease;
+            position: relative;
+            top: 4px;
+        }
+        .catalog-item:hover .catalog-dots {
+            border-bottom-style: solid;
+            opacity: 0.8;
+            margin: 0 30px; 
+        }
+
+        /* 页码动态变化 */
+        .catalog-page {
+            font-family: 'Georgia', serif;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        .catalog-item:hover .catalog-page {
+            color: var(--text-main);
+            transform: scale(1.1);
+        }
+
+        /* ==================== 基础两栏网格布局 ==================== */
+        .grid-layout-two {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* 第一页：个人主页画报 */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 400;
+            letter-spacing: 6px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+        .contact-box {
+            border: 1px solid var(--line-color);
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            font-size: 14px;
+            background: #fff;
+        }
+        /* 个人主页照片样式 */
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 10px solid #fff;
+            box-shadow: 0 4px 15px rgba(158, 138, 117, 0.1);
+        }
+
+        /* 杂志专栏式教育背景 */
+        .edu-magazine {
+            margin-bottom: 80px;
+        }
+        .edu-block {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--line-color);
+        }
+        .edu-meta {
+            font-size: 15px;
+        }
+        .edu-meta .year {
+            color: var(--accent-gold);
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        .edu-detail h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .edu-detail p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* 第二页：岗位核心能力 */
+        .grid-two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: start;
+        }
+        .magazine-card {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            padding: 40px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .magazine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(158, 138, 117, 0.08);
+        }
+        .card-number {
+            font-size: 44px;
+            font-weight: 300;
+            color: var(--line-color);
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-family: 'Georgia', serif;
+        }
+        .magazine-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-right: 40px;
+            color: var(--text-main);
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 12px;
+        }
+        .big-data-highlight {
+            display: inline-block;
+            background: #f4efe9;
+            color: var(--accent-gold);
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        /* 截图统一容器样式 */
+        .screenshot-box {
+            width: 100%;
+            max-width: 250px;
+            margin: 0 auto 20px auto;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            padding: 5px;
+        }
+        .screenshot-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid var(--line-color);
+        }
+        .magazine-card ul {
+            list-style: none;
+        }
+        .magazine-card li {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 12px;
+            text-align: justify;
+            position: relative;
+            padding-left: 15px;
+        }
+        .magazine-card li::before {
+            content: "•";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+        }
+
+        /* 第三页：相关技能画廊样式 */
+        .skills-magazine-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: stretch;
+        }
+        .gallery-box {
+            background: #fff;
+            border: 1px solid var(--line-color);
+            padding: 40px 25px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(158, 138, 117, 0.02);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-box h3 {
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .skill-sub-section {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .skill-sub-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #f4efe9;
+            padding-bottom: 4px;
+        }
+
+        .tag-pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        .tag-pill {
+            display: inline-block;
+            border: 1px solid var(--line-color);
+            padding: 5px 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-magazine);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        .tag-pill:hover {
+            border-color: var(--accent-gold);
+            color: var(--text-main);
+            background: #fff;
+        }
+        
+        .skill-detail-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: justify;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--line-color);
+            color: var(--text-secondary);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== 智能手机端完美适配核心代码 ==================== */
+        @media (max-width: 768px) {
+            body { padding: 0 10px; }
+            .wrapper { padding: 20px 5px; }
+            
+            nav ul { flex-direction: column; align-items: center; gap: 12px; padding: 15px; }
+            nav .links a { margin: 0 8px; font-size: 12px; }
+
+            #cover { 
+                padding: 40px 15px !important; 
+                min-height: auto !important;
+            }
+            .cover-extended-zone {
+                height: 120px !important; /* 移动端适当缩短延伸区 */
+            }
+            .cover-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+            .cover-left-img {
+                height: 320px !important;
+            }
+            #cover h1 { font-size: 42px !important; letter-spacing: 6px !important; }
+
+            .catalog-container { grid-template-columns: 1fr !important; gap: 30px !important; }
+            .catalog-intro { border-right: none !important; padding-right: 0 !important; border-bottom: 1px solid var(--line-color); padding-bottom: 20px; }
+            .catalog-dots { display: none; }
+
+            .hero-section { grid-template-columns: 1fr !important; gap: 30px; margin-bottom: 50px; }
+            .hero-section { display: flex; flex-direction: column-reverse; } 
+            .hero-text h1 { font-size: 40px; }
+            .contact-box { grid-template-columns: 1fr; gap: 10px; padding: 15px; }
+            .edu-block { grid-template-columns: 1fr; gap: 10px; }
+
+            .grid-two-columns { grid-template-columns: 1fr !important; gap: 25px; margin-bottom: 40px; }
+            .magazine-card { padding: 30px 20px; }
+            .card-number { top: 15px; right: 20px; font-size: 32px; }
+
+            .skills-magazine-gallery { grid-template-columns: 1fr !important; gap: 20px; }
+            .gallery-box { padding: 30px 20px; }
+            .section-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 极简画报导航栏 -->
+    <nav>
+        <ul>
+            <li class="logo">PORTFOLIO.</li>
+            <li class="links">
+                <a href="#cover">00 COVER</a>
+                <a href="#catalog">CONTENTS</a>
+                <a href="#intro">01 PROFILE</a>
+                <a href="#competency">02 COMPETENCY</a>
+                <a href="#skills">03 SKILLS</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- 🎨 修正：完全剔除粉色代码，升级为纯净的画报暖灰/燕麦摩卡过渡色 -->
+    <header id="cover" style="position: relative; width: 100%; min-height: 840px; padding: 70px 0 0 0; background: linear-gradient(to bottom, #fcfbfa 0%, #f6efe6 35%, #ebdcd0 65%, #dfcebc 85%, #d1c0ae 100%); overflow: hidden;">
+        <!-- 内部隐藏的高级流光图层 -->
+        <div style="position: absolute; width: 140%; height: 120%; top: -10%; left: -20%; background: radial-gradient(circle at 70% 25%, rgba(158, 138, 117, 0.12) 0%, transparent 50%), radial-gradient(circle at 20% 70%, rgba(215, 203, 189, 0.15) 0%, transparent 60%); filter: blur(45px); pointer-events: none;"></div>
+        
+        <!-- 封面两侧极细透视虚线线框 -->
+        <div style="position: absolute; top: 20px; left: calc(50% - 530px); bottom: -300px; width: 1060px; border-left: 1px dashed rgba(158, 138, 117, 0.18); border-right: 1px dashed rgba(158, 138, 117, 0.18); pointer-events: none; z-index: 5;"></div>
+        
+        <!-- 封面等宽排版主体容器 -->
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div class="cover-grid" style="position: relative; z-index: 10; display: grid; grid-template-columns: 1.1fr 1.3fr; gap: 50px; align-items: center;">
+                
+                <!-- 左侧版面：人文艺术画框（放置插图 fengmian.jpg） -->
+                <div class="cover-left-img" style="position: relative; width: 100%; height: 580px; background: #fff; padding: 15px; box-shadow: 0 10px 30px rgba(28, 26, 24, 0.05); border: 1px solid var(--line-color); border-radius: 2px;">
+                    <img src="fengmian.jpg" alt="文学艺术意象图" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.95; filter: contrast(1.02); display: block;">
+                    <div style="position: absolute; bottom: 25px; left: 25px; background: rgba(255,255,255,0.85); padding: 6px 12px; font-size: 10px; font-family: 'Georgia', serif; letter-spacing: 2px; color: var(--accent-gold); border-left: 2px solid var(--accent-gold); backdrop-filter: blur(2px);">
+                        PLATE NO. 01 / ESSENCE UNSEEN
+                    </div>
+                </div>
+
+                <!-- 右侧版面：文字叙事和核心排版 -->
+                <div class="cover-right-text" style="display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-family: 'Georgia', serif; font-size: 12px; letter-spacing: 5px; color: var(--accent-gold); font-weight: bold; margin-bottom: 20px; text-transform: uppercase;">2026 SELECTED PORTFOLIO</div>
+                    
+                    <h1 style="font-size: 56px; font-weight: 300; letter-spacing: 12px; line-height: 1.25; margin-bottom: 12px; color: var(--text-main); font-family: 'Noto Serif CJK SC', 'SimSun', serif;">作品集</h1>
+                    <div style="font-size: 14px; font-weight: 300; letter-spacing: 4px; color: var(--accent-gold); margin-bottom: 40px; font-family: 'Georgia', serif; text-transform: uppercase;">The Art of Content & Strategy</div>
+                    
+                    <!-- 文学质感引言 -->
+                    <div style="border-left: 3px solid var(--accent-gold); padding-left: 20px; margin-bottom: 45px;">
+                        <p style="font-size: 17px; color: var(--text-main); font-style: italic; font-family: 'Noto Serif CJK SC', serif; margin-bottom: 15px; letter-spacing: 1.5px; line-height: 1.5;">
+                            “ 始于文字的细腻触觉，<br>终于数据的破浪增长。 ”
+                        </p>
+                        <p style="font-size: 13.5px; color: var(--text-secondary); text-align: justify; line-height: 1.9; letter-spacing: 0.5px;">
+                            将汉语言文学的文本解构力，注入现代新媒体的像素与算法之中。这是关于文字如何产生共鸣、内容如何驱动增长的纸上巡礼。
+                        </p>
+                    </div>
+                    
+                    <!-- 底部行动指引及副标 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-top: 1px solid rgba(158, 138, 117, 0.2); padding-top: 25px;">
+                        <a href="#catalog" style="display: inline-flex; align-items: center; gap: 12px; color: var(--text-main); text-decoration: none; font-size: 12px; letter-spacing: 3px; font-weight: bold; text-transform: uppercase; transition: color 0.3s;">
+                            <span>向下翻阅 / ENTER JOURNAL</span>
+                            <span style="font-family: 'Georgia', serif; font-size: 18px; color: var(--accent-gold);">→</span>
+                        </a>
+                        <div style="color: var(--text-secondary); font-size: 11px; letter-spacing: 1.5px; font-family: 'Georgia', serif;">
+                            ZHANG XINYIN / ISSUE 01
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 🎨 修正：延伸区色彩同步升级，彻底消除粉色，向内页完美淡出 -->
+    <div class="cover-extended-zone" style="width: 100%; height: 300px; background: linear-gradient(to bottom, #d1c0ae 0%, #dfd6cb 30%, #eeebe5 65%, var(--bg-magazine) 100%); position: relative; z-index: 1;">
+        <!-- 中央轻量淡化的向下滑动提示符号 -->
+        <div style="position: absolute; top: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.4;">
+            <span style="font-size: 10px; letter-spacing: 4px; color: var(--text-secondary); font-family: 'Georgia'; text-transform: uppercase;">Scroll Down</span>
+            <div style="width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text-secondary), transparent);"></div>
+        </div>
+    </div>
+
+    <!-- 主包裹体：完全承接长延伸过渡之后的干净浅色内页 -->
+    <div class="wrapper" style="position: relative; z-index: 10;">
+
+        <!-- ==================== 全宽、带动态交互与小图标的杂志目录区 ==================== -->
+        <section id="catalog" style="margin-bottom: 40px; padding-top: 10px; scroll-margin-top: 80px;">
+            <div class="section-title">目录 <span>CONTENTS</span></div>
+            
+            <div class="catalog-container">
+                <!-- 左侧：充实深厚的画报叙事性导言区 -->
+                <div class="catalog-intro">
+                    <p style="font-size: 15px; color: var(--text-main); font-weight: bold; letter-spacing: 1px; margin-bottom: 15px; font-family: 'Noto Serif CJK SC', serif;">
+                        文本底蕴与硬核破局力的交叉融合
+                    </p>
+                    <p style="font-size: 14px; color: var(--text-secondary); text-align: justify; line-height: 1.8; font-family: 'Noto Serif CJK SC', serif; margin-bottom: 15px;">
+                        本作品集严格遵循现代画报美学排版。内容通过三大核心立足点，多维展现我在新媒体文案全栈运营、数据驱动型爆款策划、视觉转化和全案协同上的真实落地成果。
+                    </p>
+                    <p style="font-size: 13px; color: var(--accent-gold); line-height: 1.7; font-style: italic;">
+                        * 提示：鼠标悬停在右侧目录项上，可体验动态交互指引效果，点击可直接跳转至相应专栏页面。
+                    </p>
+                </div>
+                
+                <!-- 右侧：带有动效与SVG微图标的互动列表 -->
+                <div class="catalog-list">
+                    
+                    <!-- 目录 01 -->
+                    <a href="#intro" class="catalog-item">
+                        <div class="catalog-title-group">
+                            <span class="catalog-num">01</span>
+                            <div class="catalog-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </div>
+                            <div class="catalog-text">
+                                <span class="catalog-main-text">PROFILE / 个人简介与教育背景</span>
+                                <span class="catalog-sub-text">汉语言文学的学术沉淀与全栈运营的复合背景</span>
+                            </div>
+                        </div>
+                        <div class="catalog-dots"></div>
+                        <span class="catalog-page">P. 01</span>
+                    </a>
+
+                    <!-- 目录 02 -->
+                    <a href="#competency" class="catalog-item">
+                        <div class="catalog-title-group">
+                            <span class="catalog-num">02</span>
+                            <div class="catalog-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            </div>
+                            <div class="catalog-text">
+                                <span class="catalog-main-text">COMPETENCY / 核心岗位运营能力</span>
+                                <span class="catalog-sub-text">四大核心维度：全栈操盘、爆款文案、独立美学、全案协同</span>
+                            </div>
+                        </div>
+                        <div class="catalog-dots"></div>
+                        <span class="catalog-page">P. 02</span>
+                    </a>
+
+                    <!-- 目录 03 -->
+                    <a href="#skills" class="catalog-item">
+                        <div class="catalog-title-group">
+                            <span class="catalog-num">03</span>
+                            <div class="catalog-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            </div>
+                            <div class="catalog-text">
+                                <span class="catalog-main-text">SKILLS / 数字化工具与职业证书</span>
+                                <span class="catalog-sub-text">AI大模型高效协同工作流与国家权威级资格认证背书</span>
+                            </div>
+                        </div>
+                        <div class="catalog-dots"></div>
+                        <span class="catalog-page">P. 03</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <hr style="border: none; border-top: 1px solid var(--text-main); margin-bottom: 80px; width: 100%;">
+
+        <!-- ==================== 01部分：个人简介 ➕ 经历 ==================== -->
+        <section id="intro" style="scroll-margin-top: 80px;">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <h1>张馨尹</h1>
+                    <div class="hero-subtitle">内容运营 / 文案策划</div>
+                    <p class="hero-desc">
+                        香港教育大学中文研究硕士在编，具备深厚的中文文学底蕴与敏锐的社会洞察力。深耕新媒体内容赛道，拥有“全栈运营”操盘经验，擅长将细腻的文字触觉转化为硬核的数据增长，曾独立创造百万级内容爆款。
+                    </p>
+                    <div class="contact-box">
+                        <div><strong>📞 电话:</strong> 18370965633</div>
+                        <div><strong>📧 邮箱:</strong> ganle3160223011@sina.com</div>
+                        <div><strong>🎂 年龄:</strong> 24岁</div>
+                        <div><strong>📍 现居:</strong> 深圳</div>
+                    </div>
+                </div>
+                <img src="me.jpg.jpg" alt="张馨尹照片" class="profile-photo">
+            </div>
+
+            <div class="section-title">教育背景 <span>EDUCATION</span></div>
+            <div class="edu-magazine">
+                <div class="edu-block">
+                    <div class="edu-meta">
+                        <strong>香港教育大学</strong>
+                        <span class="year">09/2025 - 至今</span>
+                    </div>
+                    <div class="edu-detail">
+                        <h4>中文研究 (语文教育) · 硕士</h4>
+                        <p>核心课程涵盖中国文学与电影改编、二十世纪中国女性文学研究、文献学与中国研究等，积淀了极高水准的文本解构与深度创作能力。</p>
+                    </div>
+                </div>
+                <div class="edu-block">
+                    <div class="edu-meta">
+                        <strong>武昌首义学院</strong>
+                        <span class="year">09/2021 - 06/2025</span>
+                    </div>
+                    <div class="edu-detail">
+                        <h4>汉语言文学 · 本科</h4>
+                        <p>专业绩点 86.19/100，曾荣获校级奖学金、院三好学生、优秀共青团干部等荣誉。熟练掌握编辑策划与创作实践、文学批评等专业技能。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02部分：岗位核心能力 ==================== -->
+        <section id="competency" style="scroll-margin-top: 80px;">
+            <div class="section-title">岗位核心能力 <span>CORE COMPETENCIES</span></div>
+            
+            <div class="grid-two-columns">
+                <!-- 能力 1 -->
+                <div class="magazine-card">
+                    <div class="card-number">01</div>
+                    <h3>新媒体全栈运营与增长思维</h3>
+                    <div class="big-data-highlight">数据成果：5个月变现/突围 100万+ 浏览量</div>
+                    <div class="screenshot-box">
+                        <img src="douyin.jpg.png" alt="抖音账号截图">
+                    </div>
+                    <ul>
+                        <li><strong>人群精准画像：</strong>主理美食抖音号期间，通过挖掘后台数据与100位种子用户UGC反馈，精准重构用户画像。</li>
+                        <li><strong>策略化选题：</strong>迭代出“共鸣故事+实用观点”的内容轴线，独立沉淀包含10个潜力的精选选题库，保证内容持续高质供给。</li>
+                    </ul>
+                </div>
+
+                <!-- 能力 2 -->
+                <div class="magazine-card">
+                    <div class="card-number">02</div>
+                    <h3>高转化率内容采编与爆款文案</h3>
+                    <div class="big-data-highlight">数据成果：原创阅读 7.5w / 爆款互动率 11%</div>
+                    <div class="screenshot-box">
+                        <img src="3Dhua.jpg.jpg" alt="赣南日报3D彩绘报道截图">
+                    </div>
+                    <ul>
+                        <li><strong>文字穿透力：</strong>累计撰写并审校57篇原创文章，爆款内容平均互动率超8%，展现出强大的用户粘性与转化赋能。</li>
+                        <li><strong>深度社会采编：</strong>任职赣南日报记者期间，敏锐捕捉城市更新热点，产出《3D彩绘让老矿区焕发新活力》等登上日报的优质稿件，单篇阅读1.2w。</li>
+                    </ul>
+                </div>
+
+                <!-- 能力 3 -->
+                <div class="magazine-card">
+                    <div class="card-number">03</div>
+                    <h3>独立美学感知与视觉转化力</h3>
+                    <div class="big-data-highlight">数据成果：视觉升级赋能打开率环比飙升 50%</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 auto 20px auto; max-width: 100%;">
+                        <div style="border: 1px solid var(--line-color); padding: 4px; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                            <img src="chatu1.png" alt="画报精选排版设计图上篇" style="width: 100%; height: auto; display: block; object-fit: cover;">
+                        </div>
+                        <div style="border: 1px solid var(--line-color); padding: 4px; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                            <img src="chatu2.png" alt="画报精选排版设计图下篇" style="width: 100%; height: auto; display: block; object-fit: cover;">
+                        </div>
+                    </div>
+                    <ul>
+                        <li><strong>高网感视觉输出：</strong>熟练操作PS与AI，为项目独立创作100+张精美封面及内文配图，具备符合当下新媒体审美的优秀视觉感知。</li>
+                        <li><strong>规范化品牌构建：</strong>建立统一的视觉视觉规范体系，强化品牌辨识度，打通“视觉吸引-内容种草-高效转化”的完整路径。</li>
+                    </ul>
+                </div>
+
+                <!-- 能力 4 -->
+                <div class="magazine-card">
+                    <div class="card-number">04</div>
+                    <h3>线下活动全案策划与资源协同</h3>
+                    <div class="big-data-highlight">数据成果：全案操盘文化节，活动满意度达 90%</div>
+                    <div style="width: 100%; border: 1px solid var(--line-color); padding: 5px; background: #fff; border-radius: 4px; margin: 0 auto 20px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+                        <img src="zhiyuan.png" alt="实地采编与活动协同对接现场" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <ul>
+                        <li><strong>活动全案闭环：</strong>依据年龄结构与兴趣调研制定完整文化节方案，统统筹动线、舞台及现场调度，超额达成近100名居民参与的目标。</li>
+                        <li><strong>多方协同公关：</strong>主动对接当地残联、社区居委会等机构推动信息共享，成功为2户受访家庭精准落实帮扶资源，具备出色的公共关系处理能力。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03部分：全栈数字化工具与职业证书 ==================== -->
+        <section id="skills" style="scroll-margin-top: 80px;">
+            <div class="section-title">相关技能与证书 <span>SKILLS & CERTIFICATES</span></div>
+            
+            <div class="skills-magazine-gallery">
+                
+                <!-- 栏目 1：全栈数字化工具 -->
+                <div class="gallery-box">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-gold);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        生产力与AI工具
+                    </h3>
+                    <p style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: -5px; margin-bottom: 5px;">AI大模型协同与全媒体技术栈</p>
+                    
+                    <div class="skill-sub-section">
+                        <div class="skill-sub-title">AI 智能生产力协同</div>
+                        <div class="tag-pill-group">
+                            <div class="tag-pill" style="font-weight: 600; border-color: var(--accent-gold);">Claude</div>
+                            <div class="tag-pill" style="font-weight: 600; border-color: var(--accent-gold);">ChatGPT</div>
+                            <div class="tag-pill" style="font-weight: 600; border-color: var(--accent-gold);">Gemini</div>
+                            <div class="tag-pill" style="font-weight: 600; border-color: var(--accent-gold);">DeepSeek</div>
+                        </div>
+                        <div class="skill-detail-text">熟练掌握提示词工程（Prompt），利用AI集群高效进行选题风暴、内容结构化梳理及长文本降维提炼。</div>
+                    </div>
+
+                    <div class="skill-sub-section" style="margin-top: 15px;">
+                        <div class="skill-sub-title">设计美学与代码工具</div>
+                        <div class="tag-pill-group">
+                            <div class="tag-pill">VS Code</div>
+                            <div class="tag-pill">Photoshop</div>
+                            <div class="tag-pill">Illustrator</div>
+                        </div>
+                        <div class="skill-detail-text">熟练运用 VS Code 调整及优化网页端静态布局，配合 PS/AI 沉淀组件化视觉包，打通高网感文案到落地成页的完整链路。</div>
+                    </div>
+
+                    <div class="skill-sub-section" style="margin-top: 15px;">
+                        <div class="skill-sub-title">常规内容后台</div>
+                        <div class="tag-pill-group">
+                            <div class="tag-pill">Office 全家桶</div>
+                            <div class="tag-pill">秀米 / 微信后台</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 栏目 2：语言与国际视野 -->
+                <div class="gallery-box">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-gold);"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        语言与国际视野
+                    </h3>
+                    <p style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: -5px; margin-bottom: 5px;">跨文化传播与海外趋势敏锐洞察</p>
+                    
+                    <div class="skill-sub-section">
+                        <div class="skill-sub-title">雅思 (IELTS) 6.0 认证</div>
+                        <div class="skill-detail-text" style="color: var(--text-main); font-weight: 500;">具备无障碍的国际学术文献阅读及跨文化深度交流能力。</div>
+                        <div class="skill-detail-text" style="margin-top: 3px;">能够流畅输入高水准的英文报告，并熟练对接国际化教育、文化等复合型内容运营项目。</div>
+                    </div>
+
+                    <div class="skill-sub-section" style="margin-top: 25px;">
+                        <div class="skill-sub-title">大学英语六级 (CET-6)</div>
+                        <div class="skill-detail-text" style="color: var(--text-main); font-weight: 500;">具备极高水平的英文检索与竞品动态捕获直觉。</div>
+                        <div class="skill-detail-text" style="margin-top: 3px;">能实时追踪海外主流社媒（Instagram、TikTok、X等）的破圈爆款逻辑，快速完成前沿内容在本土语境下的二次本地化解构。</div>
+                    </div>
+                </div>
+
+                <!-- 栏目 3：官方资格认证 -->
+                <div class="gallery-box">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-gold);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        官方资格认证
+                    </h3>
+                    <p style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: -5px; margin-bottom: 5px;">国家级专业技能官方权威背书</p>
+                    
+                    <div class="skill-sub-section">
+                        <div class="skill-sub-title">普通话 二级甲等</div>
+                        <div class="skill-detail-text" style="color: var(--text-main); font-weight: 500;">汉语言文学专业标准发音，富有表现力。</div>
+                        <div class="skill-detail-text" style="margin-top: 3px;">字正腔圆，具备优秀的口头表达及现场公关沟通力。能无缝转型并胜任企业播客主理人、出镜视频配音、大型线下 activity 主持等全媒体音视频输出场景。</div>
+                    </div>
+
+                    <div class="skill-sub-section" style="margin-top: 25px;">
+                        <div class="skill-sub-title">全国计算机等级考试 二级 (MS Office)</div>
+                        <div class="skill-detail-text" style="color: var(--text-main); font-weight: 500;">精通高级数据处理，熟知基础逻辑。</div>
+                        <div class="skill-detail-text" style="margin-top: 3px;">熟练完成复杂的数据大表提炼、透视表分析及逻辑建模。配合 **VS Code** 等代码编辑器，能轻松理解并配合开发、技术团队进行运营系统的对接管理。</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ZHANG XINYIN. DESIGNED FOR CONTENT OPERATIONS & COPYWRITING ROLES.</p>
+    </footer>
+
+</body>
+</html>
